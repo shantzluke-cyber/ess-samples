@@ -33,7 +33,7 @@ def build(b):
     gallery = "".join(f'<figure><img src="{img}{f}" alt="{esc(c)}" ><figcaption>{esc(c)}</figcaption></figure>'
                       for f, c in b["gallery"])
     email = f'<p><a href="mailto:{b["email"]}">{esc(b["email"])}</a></p>' if b.get("email") else ""
-    logo = f'<img src="{img}{b["logo"]}" alt="{esc(b["name"])} logo">' if b.get("logo") else f'<span>{esc(b["name"])}</span>'
+    logo = f'<img src="{img}{b["logo"]}" alt="{esc(b["name"])} logo">' if b.get("logo") else f'<span style="font-family:{b["font"]};font-size:26px;font-weight:700;color:var(--dark)">{esc(b["name"])}</span>'
 
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -49,7 +49,7 @@ h1,h2,h3{{font-family:{b['font']};line-height:1.15;margin:0 0 .5em;color:var(--d
 a{{color:var(--accent)}}
 .preview{{background:#111;color:#fff;font-size:14px;text-align:center;padding:9px 16px}}.preview b{{color:#ffd77a}}
 header{{display:flex;justify-content:space-between;align-items:center;padding:10px 5vw;background:#fff;position:sticky;top:0;z-index:5;box-shadow:0 1px 0 #eee;gap:12px}}
-header .brand img{{height:58px;display:block}}
+header .brand img{{height:58px;display:block}}header .brand{{text-decoration:none}}
 nav{{display:flex;align-items:center;gap:22px}}nav a{{text-decoration:none;font-weight:500;font-size:15px;color:var(--dark)}}
 .btn{{display:inline-block;background:var(--accent);color:#fff!important;padding:13px 26px;border-radius:40px;text-decoration:none;font-weight:600}}
 .btn.ghost{{background:transparent;border:2px solid #fff}}
@@ -83,17 +83,17 @@ footer{{background:var(--dark);color:#fff;padding:40px 5vw;text-align:center}}fo
 <nav><a href="#about">About</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#visit">Visit</a><a class="btn" style="padding:9px 18px" href="{book}"{ext}>{esc(b['cta'])}</a></nav></header>
 <div class="hero"><div><span class="badge">{esc(b['badge'])}</span>
 <h1>{esc(b['tag'])}</h1><p>{esc(b['sub'])}</p>
-<div class="btns"><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a><a class="btn ghost" href="{tel}">{esc(b.get("call_label","Call or text"))} {esc(b["phone"])}</a></div></div></div>
+<div class="btns"><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a>{(f'<a class="btn ghost" href="{tel}">{esc(b.get("call_label","Call or text"))} {esc(b["phone"])}</a>') if b["phone"] else ""}</div></div></div>
 <section id="about"><div class="about"><div><h2>{esc(b['about_h'])}</h2>{''.join(f'<p>{esc(p)}</p>' for p in b['about'])}
 <div class="cards" style="grid-template-columns:1fr 1fr">{cards}</div></div><img src="{img}{b['about_img']}" alt="{esc(b['name'])} client"></div></section>
 <div class="alt">{prices}</div>
 <section id="work"><div class="wrap"><h2>{esc(b.get('gallery_h','Recent work'))}</h2><div class="gallery">{gallery}</div></div></section>
 <section id="visit" class="alt"><div class="visit"><div><h2>Visit</h2>
 <h3>Address</h3><p>{esc(b['addr'])}<br><a href="{maps}" target="_blank" rel="noopener">Open in Google Maps</a></p>
-<h3>Contact</h3><p><a href="{tel}">{esc(b['phone'])}</a></p>{email}
+{(f'<h3>Contact</h3><p><a href="{tel}">{esc(b["phone"])}</a></p>') if b["phone"] else ""}{email}
 <p><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a></p></div>
 <div><h3>Hours</h3><div class="owner"><b>For the owner:</b> {esc(b['note'])}</div></div></div></section>
-<footer><p style="font-family:{b['font']};font-size:22px">{esc(b['name'])}</p><p>{esc(b['addr'])} · <a href="{tel}">{esc(b['phone'])}</a></p>
+<footer><p style="font-family:{b['font']};font-size:22px">{esc(b['name'])}</p><p>{esc(b['addr'])}{(' · <a href="'+tel+'">'+esc(b['phone'])+'</a>') if b['phone'] else ''}</p>
 <p class="small">Preview site by Easy Service Sites, built from your public Facebook, Google and booking info. Photos are from your page, touched up, and anything can be changed.</p></footer>
 </body></html>"""
     out = os.path.join(ROOT, b["slug"])

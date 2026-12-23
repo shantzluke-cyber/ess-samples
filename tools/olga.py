@@ -1,0 +1,25 @@
+from site_tpl import build
+build(dict(
+    slug="olgas-cafe", imgdir="olga", name="Olga's Cafe", type="CafeOrCoffeeShop", town="Owen Sound",
+    tag="Homemade strudels, butter tarts and fresh sandwiches",
+    sub="A cozy European-style cafe inside Heritage Place in Owen Sound. Everything made by hand, every day.",
+    phone="", email="", addr="Heritage Place, 1350 16th St E, Owen Sound, ON N4K 6N7",
+    colors=("#3b2a22", "#f8f3ec", "#b5452b"), font="'Fraunces', serif",
+    logo="logo.png", hero="hero.jpg", hero_pos="center", hero_pos_m="58% center", about_img="strudel.jpg",
+    badge="5.0 stars from 42 Google reviews · Inside Heritage Place",
+    about_h="Made by hand, the way Olga learned it",
+    about=["Olga's Cafe is a small, family-run cafe inside Heritage Place. Olga bakes the strudels, babka, butter tarts and cookies herself, and builds every sandwich to order.",
+           "Stop in for lunch, a coffee and something sweet, or pick up a box of pastries to take home. Open Monday to Saturday, 10 to 4."],
+    services=[("Savoury strudels", "Fish, chicken, beef and cheese strudels, baked fresh."),
+              ("Sandwiches", "Ham, roast beef, roast chicken, salami, tuna, egg and veggie."),
+              ("Baking & desserts", "Butter tarts, babka, scones, cookies and sweet strudels."),
+              ("Coffee & drinks", "Coffee, tea, juice and lemonade.")],
+    prices=[("Sandwiches", "$10–13"), ("Savoury strudel", "$8–9"), ("Sweet strudel", "$7"), ("Butter tart", "$5"),
+            ("Babka or scone", "$5"), ("Cookie", "$3"), ("Coffee or tea", "$3")],
+    prices_h="Menu", prices_note="Prices from the menu board in the cafe. For the owner: we'd keep this up to date for you.",
+    gallery=[("strudel.jpg", "Chicken and pepper strudel"), ("buttertarts.jpg", "Homemade butter tarts"), ("cookies.jpg", "Fresh-baked cookies"),
+             ("sandwich.jpg", "Sandwiches made to order"), ("counter.jpg", "Olga at the counter")],
+    gallery_h="From Olga's kitchen", cta="Get directions", call_label="Visit us at", book_url="https://www.google.com/maps/search/?api=1&query=Olga%27s+Cafe+Heritage+Place+Owen+Sound",
+    note="Hours: Monday to Saturday 10–4, closed Sunday. Holiday hours would go here too.",
+))
+print("ok")
