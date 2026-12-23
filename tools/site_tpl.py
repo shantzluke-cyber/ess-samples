@@ -83,7 +83,7 @@ footer{{background:var(--dark);color:#fff;padding:40px 5vw;text-align:center}}fo
 <nav><a href="#about">About</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#visit">Visit</a><a class="btn" style="padding:9px 18px" href="{book}"{ext}>{esc(b['cta'])}</a></nav></header>
 <div class="hero"><div><span class="badge">{esc(b['badge'])}</span>
 <h1>{esc(b['tag'])}</h1><p>{esc(b['sub'])}</p>
-<div class="btns"><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a><a class="btn ghost" href="{tel}">Call or text {esc(b['phone'])}</a></div></div></div>
+<div class="btns"><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a><a class="btn ghost" href="{tel}">{esc(b.get("call_label","Call or text"))} {esc(b["phone"])}</a></div></div></div>
 <section id="about"><div class="about"><div><h2>{esc(b['about_h'])}</h2>{''.join(f'<p>{esc(p)}</p>' for p in b['about'])}
 <div class="cards" style="grid-template-columns:1fr 1fr">{cards}</div></div><img src="{img}{b['about_img']}" alt="{esc(b['name'])} client"></div></section>
 <div class="alt">{prices}</div>

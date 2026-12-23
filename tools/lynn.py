@@ -1,0 +1,25 @@
+from site_tpl import build
+build(dict(
+    slug="lynns-nails", imgdir="lynn", name="Lynn's Nails", type="NailSalon", town="Guelph",
+    tag="Beautiful nails in Guelph's east end",
+    sub="Gel, acrylic and custom nail art, plus manicures, pedicures, waxing and threading. Walk in or book ahead.",
+    phone="(519) 767-5894", email="", addr="5 Speedvale Ave E, Guelph, ON N1H 1J2",
+    colors=("#1f2a5c", "#f3f4fb", "#c8102e"), font="'Playfair Display', serif",
+    logo="logo.png", hero="hero.jpg", hero_pos="center right", hero_pos_m="75% center", about_img="green.jpg",
+    badge="4.4 stars from 109 Google reviews · Walk-ins welcome",
+    about_h="Nails you can't stop looking at",
+    about=["Lynn's Nails is a friendly local salon on Speedvale Avenue in Guelph's east end, providing high-quality nails, waxing, threading, manicures and pedicures.",
+           "Bring your inspiration photo, from soft ombré to seasonal designs, and we'll bring it to life. Walk in, or call ahead to book your time."],
+    services=[("Gel & acrylic sets", "Full sets, fills and removals in every shape and length."),
+              ("Custom nail art", "Ombré, chrome, cat-eye, seasonal designs and more."),
+              ("Manicures & pedicures", "Relaxing mani-pedis, classic or gel."),
+              ("Waxing & threading", "Eyebrows and facial threading, plus waxing.")],
+    prices=[("Full set (gel or acrylic)", "Ask us"), ("Fill", "Ask us"), ("Gel manicure", "Ask us"), ("Pedicure", "Ask us"),
+            ("Nail art", "Ask us"), ("Eyebrow threading", "Ask us"), ("Waxing", "Ask us")],
+    prices_h="Services", prices_note="For the owner: your real prices would go here, so customers stop messaging to ask.",
+    gallery=[("red.jpg", "Red cat-eye almonds"), ("green.jpg", "Holiday green ombré with holly"), ("mauve.jpg", "Mauve with hand-painted leaves"),
+             ("pink.jpg", "Pink stitched French tips"), ("tortoise.jpg", "Tortoiseshell and chocolate")],
+    gallery_h="Recent sets", cta="Call to book", call_label="Call",
+    note="Your regular hours and holiday hours (like Dec 24 9:30–3, closed Dec 25 and Jan 1) would live here, so customers don't have to find the Facebook post.",
+))
+print("ok")
