@@ -1,0 +1,25 @@
+from site_tpl import build
+build(dict(
+    slug="tonic-hair-studio", imgdir="tonic", name="Tonic Hair Studio", type="HairSalon", town="Peterborough",
+    tag="Downtown Peterborough's hair studio for over 20 years",
+    sub="Colour, balayage, highlights, cuts and special-occasion styling on George Street. Call or message to book your appointment.",
+    phone="(705) 748-4608", email="", addr="446 George St N, Peterborough, ON K9H 3R7",
+    colors=("#2b2b2b", "#f6f3ee", "#8a6a3f"), font="'Playfair Display', serif",
+    logo="logo.png", hero="hero.jpg", hero_pos="center", hero_pos_m="30% center", about_img="platinum.jpg",
+    badge="4.7 stars from 82 Google reviews · 20+ years downtown",
+    about_h="Over 20 years of great hair on George Street",
+    about=["Tonic Hair Studio has been part of downtown Peterborough for more than two decades. Our stylists know colour, from soft bronde to bright platinum, and take the time to get it right.",
+           "Find us in the historic brick building at 446 George Street, just steps from Victoria Park. Call or message us to book your appointment."],
+    services=[("Colour & highlights", "Full colour, foils, toners and root touch-ups."),
+              ("Balayage & blonding", "Soft, blended blondes and lived-in colour."),
+              ("Cuts & styling", "Cuts, blowouts and styling for every hair type."),
+              ("Special occasions", "Updos and styling for weddings, proms and events.")],
+    prices=[("Women's cut & style", "Ask us"), ("Men's cut", "Ask us"), ("Colour", "Ask us"), ("Highlights / foils", "Ask us"),
+            ("Balayage", "Ask us"), ("Updo / special occasion", "Ask us")],
+    prices_h="Services", prices_note="For the owner: your real prices would go here, so new clients know what to expect before they call.",
+    gallery=[("blonde-waves.jpg", "Soft blonde waves"), ("bronde.jpg", "Dimensional bronde"), ("curls.jpg", "Icy blonde curls"),
+             ("updos.jpg", "Updos and special-occasion styling"), ("storefront.jpg", "Our George Street studio")],
+    gallery_h="Recent work", cta="Call to book", call_label="Call",
+    note="Your weekly hours and holiday closures (like Dec 24 to Jan 1) would live here, so clients don't have to find the Facebook post.",
+))
+print("ok")
