@@ -1,0 +1,30 @@
+from site_tpl import build
+
+build(dict(
+    slug="hair-by-natalie", imgdir="natalie", name="Hair by Natalie", type="HairSalon", town="Barrie",
+    tag="Beautiful colour and cuts in a calm, one-on-one home salon",
+    sub="14 years behind the chair. Highlights, colour, cuts and colour correction in Barrie, with just you and Natalie.",
+    phone="(705) 427-6318", email="hairbynataliebarrie@hotmail.com", addr="138 Daphne Crescent, Barrie, ON L4M 2Z1",
+    book_url="https://squareup.com/appointments/book/xueybytv0br2fq/W5X7C5XCM9CDT/start",
+    colors=("#3d3842", "#f8f2fa", "#a94fc0"), font="'Playfair Display', serif",
+    logo="logo.png", hero="hero.jpg", hero_pos="center right", hero_pos_m="40% center", about_img="bob.jpg",
+    badge="2027 Canadian Choice Award finalist · 100% recommend on Facebook",
+    about_h="Your hair goals, one client at a time",
+    about=["Welcome to my home salon! I've been doing hair for 14 years and I'd love to help you reach your hair goals.",
+           "It's just you and me, so there's no busy salon floor and no rushing. Clients love the quiet, relaxed setting as much as the results."],
+    services=[("Colour & highlights", "Full and half highlights, toners, root colour and full colour."),
+              ("Cuts & styling", "Women's, men's and kids' cuts, blowouts and styling."),
+              ("Colour correction", "Brassy, uneven or box-dye results fixed properly. Message first."),
+              ("Consultations", "Not sure what you want? Start with a quick consult.")],
+    prices=[("Women's wash, cut & style", "$60"), ("Women's cut only", "$38"), ("Haircut & style", "$50"),
+            ("Men's haircut", "$30"), ("Kids' cut (10 & under)", "$25"), ("Wash, blowdry & style", "$50"),
+            ("Root colour & blowdry", "$75"), ("Root colour & cut", "$110"), ("Full colour & cut", "$130"),
+            ("Half highlight & cut", "$150"), ("Full highlight & cut", "$180"), ("Colour correction", "Varies")],
+    prices_note="Prices from Natalie's booking page. Colour correction: please message before booking so enough time is set aside.",
+    gallery=[("blonde.jpg", "Bright blonde, soft curls"), ("ba-ash.jpg", "Before & after: brunette to soft ash blonde"),
+             ("ba-red.jpg", "Before & after: holiday red refresh"), ("ba-copper.jpg", "Before & after: warm copper gloss"),
+             ("ba-balayage.jpg", "Before & after: grown-out ends to blended balayage"), ("highlights.jpg", "Dimensional blonde highlights")],
+    gallery_h="Recent transformations", cta="Book online",
+    note="Natalie's hours change with the season, so this section would show your current hours. Your online booking always shows real availability.",
+))
+print("ok")
