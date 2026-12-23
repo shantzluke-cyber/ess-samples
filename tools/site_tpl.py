@@ -101,7 +101,7 @@ footer{{background:var(--dark);color:#fff;padding:40px 5vw;text-align:center}}fo
 <p><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a></p></div>
 <div><h3>Hours</h3><div class="owner"><b>For the owner:</b> {esc(b['note'])}</div></div></div></section>
 <footer><p style="font-family:{b['font']};font-size:22px">{esc(b['name'])}</p><p>{esc(b['addr'])}{(' · <a href="'+tel+'">'+esc(b['phone'])+'</a>') if b['phone'] else ''}</p>
-<p class="small">Preview site by Easy Service Sites, built from your public Facebook, Google and booking info. Photos are from your page, touched up, and anything can be changed.</p></footer>
+<p class="small">Preview site by Easy Service Sites, built from your public Facebook, Google and booking info. {b.get("photo_note","Photos are from your page, touched up, and anything can be changed.")}</p></footer>
 </body></html>"""
     out = os.path.join(ROOT, b["slug"])
     os.makedirs(out, exist_ok=True)

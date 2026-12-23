@@ -44,7 +44,7 @@ def build(j):
 </div>
 
 <section class="journey">
-<h2>{biz}'s customer journey: what a new customer sees today</h2>
+<h2>{biz}{"'" if j['biz'].endswith('s') else "'s"} customer journey: what a new customer sees today</h2>
 <p class="searched">{e(j['searched'])} Tap any picture to see it full size.</p>
 <p class="hint" style="margin-top:-8px">Swipe or scroll sideways &rarr;</p>
 <div class="frames">{frames}
@@ -93,5 +93,5 @@ def build(j):
 """
     out = os.path.join(ROOT, j["slug"], "start")
     os.makedirs(out, exist_ok=True)
-    open(os.path.join(out, "index.html"), "w").write(head(f"{j['biz']}'s customer journey | Easy Service Sites") + body)
+    open(os.path.join(out, "index.html"), "w").write(head(f"{j['biz']}{chr(39) if j['biz'].endswith('s') else chr(39)+'s'} customer journey | Easy Service Sites") + body)
     return out
