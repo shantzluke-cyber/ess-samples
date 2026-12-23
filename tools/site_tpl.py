@@ -32,6 +32,13 @@ def build(b):
     cards = "".join(f'<div class="card"><h3>{esc(t)}</h3><p>{esc(d)}</p></div>' for t, d in b["services"])
     gallery = "".join(f'<figure><img src="{img}{f}" alt="{esc(c)}" ><figcaption>{esc(c)}</figcaption></figure>'
                       for f, c in b["gallery"])
+    ba = ""
+    if b.get("ba"):
+        bf, af, cap = b["ba"]
+        ba = f'''<section class="alt"><div class="wrap narrow"><h2>{esc(b.get("ba_h","Before & after"))}</h2><p class="muted">Drag the slider to compare.</p>
+<div class="ba" style="--p:50%"><img src="{img}{af}" alt="After"><img class="b4" src="{img}{bf}" alt="Before"><span class="lb l">Before</span><span class="lb r">After</span>
+<input type="range" min="0" max="100" value="50" oninput="this.parentNode.style.setProperty('--p',this.value+'%')" aria-label="Before and after slider"></div>
+<p class="muted" style="margin-top:10px">{esc(cap)}</p></div></section>'''
     email = f'<p><a href="mailto:{b["email"]}">{esc(b["email"])}</a></p>' if b.get("email") else ""
     logo = f'<img src="{img}{b["logo"]}" alt="{esc(b["name"])} logo">' if b.get("logo") else f'<span style="font-family:{b["font"]};font-size:26px;font-weight:700;color:var(--dark)">{esc(b["name"])}</span>'
 
@@ -68,7 +75,7 @@ h2{{font-size:clamp(28px,3.4vw,42px)}}
 .card{{background:#fff;border-radius:16px;padding:26px;border-top:4px solid var(--accent)}}.card p{{margin:0;color:#555}}
 .prices{{list-style:none;padding:0;margin:24px 0}}.prices li{{display:flex;align-items:baseline;gap:10px;padding:9px 0;font-size:17px}}
 .dots{{flex:1;border-bottom:1px dotted #bbb;transform:translateY(-4px)}}
-.muted{{color:#777;font-size:14px}}
+.muted{{color:#777;font-size:14px}}.ba{{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;max-width:520px}}.ba img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}}.ba .b4{{clip-path:inset(0 calc(100% - var(--p)) 0 0)}}.ba input{{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}}.ba::after{{content:'';position:absolute;top:0;bottom:0;left:var(--p);width:3px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.4);pointer-events:none}}.lb{{position:absolute;top:12px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:4px 10px;border-radius:20px;pointer-events:none}}.lb.l{{left:12px}}.lb.r{{right:12px}}
 .gallery{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:28px}}
 .gallery figure{{margin:0}}.gallery img{{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}}
 .gallery figcaption{{font-size:14px;color:#666;margin-top:6px}}
@@ -80,13 +87,13 @@ footer{{background:var(--dark);color:#fff;padding:40px 5vw;text-align:center}}fo
 </style></head><body>
 <div class="preview">This is a <b>free preview</b> built for {esc(b['name'])} by Easy Service Sites. It isn't public or listed on Google.</div>
 <header><a class="brand" href="#">{logo}</a>
-<nav><a href="#about">About</a><a href="#prices">Prices</a><a href="#work">Work</a><a href="#visit">Visit</a><a class="btn" style="padding:9px 18px" href="{book}"{ext}>{esc(b['cta'])}</a></nav></header>
+<nav><a href="#about">About</a>{('<a href="#prices">'+("Menu" if b["type"]=="CafeOrCoffeeShop" else "Prices")+'</a>') if b.get("prices") else ""}<a href="#work">Work</a><a href="#visit">Visit</a><a class="btn" style="padding:9px 18px" href="{book}"{ext}>{esc(b['cta'])}</a></nav></header>
 <div class="hero"><div><span class="badge">{esc(b['badge'])}</span>
 <h1>{esc(b['tag'])}</h1><p>{esc(b['sub'])}</p>
 <div class="btns"><a class="btn" href="{book}"{ext}>{esc(b['cta'])}</a>{(f'<a class="btn ghost" href="{tel}">{esc(b.get("call_label","Call or text"))} {esc(b["phone"])}</a>') if b["phone"] else ""}</div></div></div>
 <section id="about"><div class="about"><div><h2>{esc(b['about_h'])}</h2>{''.join(f'<p>{esc(p)}</p>' for p in b['about'])}
 <div class="cards" style="grid-template-columns:1fr 1fr">{cards}</div></div><img src="{img}{b['about_img']}" alt="{esc(b['name'])} client"></div></section>
-<div class="alt">{prices}</div>
+<div class="alt">{prices}</div>{ba}
 <section id="work"><div class="wrap"><h2>{esc(b.get('gallery_h','Recent work'))}</h2><div class="gallery">{gallery}</div></div></section>
 <section id="visit" class="alt"><div class="visit"><div><h2>Visit</h2>
 <h3>Address</h3><p>{esc(b['addr'])}<br><a href="{maps}" target="_blank" rel="noopener">Open in Google Maps</a></p>

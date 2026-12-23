@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KerrCo&#x27;s customer journey | Easy Service Sites</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--ink:#1d2b24;--green:#2f6f55;--soft:#f5f2ea;--good:#23774f;--bad:#b3412e;--line:#e3e0d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--soft);line-height:1.55}
+a{color:var(--green)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+.top{display:flex;align-items:center;gap:10px;padding:16px 5vw;font-weight:700}
+.dot{width:12px;height:12px;border-radius:3px;background:var(--green)}
+main{max-width:1080px;margin:0 auto;padding:0 5vw 60px}
+.hi{font-size:clamp(28px,4.2vw,42px);max-width:820px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.pill{background:#e3f1ea;color:#1c5c42;font-weight:600;font-size:15px;padding:7px 14px;border-radius:30px}
+.lead{font-size:18px;color:#46564e;margin:10px 0 0;max-width:760px}
+.btn{display:inline-block;background:var(--green);color:#fff;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;text-align:center}
+.btn.ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.hero .phone{display:block;max-width:240px;margin:0 auto;border:8px solid #1d2b24;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.hero .phone img{display:block;width:100%}
+.kicker{font-size:15px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.btn.big{font-size:18px;padding:16px 28px}
+.journey{margin-top:40px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .phone{max-width:220px}}
+.journey h2{font-size:24px}
+.searched{font-size:14px;color:#6b7a72;margin:-4px 0 16px}
+.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px}
+.frame{background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column;flex:0 0 290px;scroll-snap-align:start}
+.shot{display:block;height:500px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#fafafa}
+.shot img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;background:#f3f3f3}
+.frame.goodf{border:2px solid var(--good)}
+.num{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--ink);color:#fff;margin-right:6px;flex:none}
+.cap{display:flex;align-items:flex-start;font-size:14.5px;margin:10px 2px 2px}
+.cap.good b{color:var(--good)}.cap.bad b{color:var(--bad)}
+.hint{font-size:13px;color:#6b7a72;margin-top:10px}
+.stat{background:#fff;border-left:4px solid var(--green);padding:16px 20px;margin:26px 0 0;font-size:16px}
+.stat small{display:block;color:#6b7a72;font-size:13px;margin-top:4px}
+.box{background:#fff;border-radius:16px;padding:26px;margin-top:22px;border:1px solid var(--line)}
+.box h2{font-size:22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{border:2px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.plan.best{border-color:var(--green)}
+.amt{font-size:34px;font-weight:800}.amt small{font-size:15px;font-weight:500;color:#6b7a72}
+.muted{color:#6b7a72;font-size:14px}
+.dom{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:10px;padding:11px 14px;margin-bottom:8px;font-weight:600}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:16px}
+details p,details ol{margin:8px 0 0;color:#46564e}
+details li{margin-bottom:6px}
+@media(max-width:900px){
+ .frames{margin:0 -5vw;padding-left:5vw;padding-right:5vw}
+ .frame{flex:0 0 80%;scroll-snap-align:center}
+ .grid2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="top"><span class="dot"></span>Easy Service Sites</div>
+<main>
+<div class="hero">
+ <div>
+  <p class="kicker">Hi Zak</p>
+  <h1 class="hi">We built KerrCo a website. Here it is.</h1>
+  <p class="lead" style="margin-top:0">It's a free sample made with your logo, your own job photos and a before-and-after of your hearth work, ready to look at now. Nothing is live and nothing is charged unless you say go.</p>
+  <div class="pills"><span class="pill">&#10003; Already built</span><span class="pill">&#10003; $0 build fee</span><span class="pill">&#10003; $99/month, cancel anytime</span></div>
+  <div class="row"><a class="btn big" href="../" target="_blank" rel="noopener">See your website &rarr;</a><a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07-BcxsUnWzxXQmMcdvmTU-fGP2FWLJDj1BZrCxLLNlr27MoTlc5t7lwv6nKc-3pPoggS1O6xO" target="_blank" rel="noopener">Book a quick call</a></div>
+ </div>
+ <a class="phone" href="../" target="_blank" rel="noopener"><img src="../../journey/kerrco/5-yoursite.jpg" alt="KerrCo sample website on a phone"></a>
+</div>
+
+<section class="journey">
+<h2>KerrCo's customer journey: what a new customer sees today</h2>
+<p class="searched">Searched on Google Maps for the Owen Sound area, December 23, 2026. Tap any picture to see it full size.</p>
+<p class="hint" style="margin-top:-8px">Swipe or scroll sideways &rarr;</p>
+<div class="frames">
+ <div class="frame"><a class="shot" href="../../journey/kerrco/1-search.jpg" target="_blank"><img src="../../journey/kerrco/1-search.jpg" alt="Google Maps results for handyman Owen Sound"></a>
+  <p class="cap "><span class="num">1</span><span>A homeowner searches <i>"handyman Owen Sound."</i> <b>Google shows them 19 businesses, and 13 of them have a website.</b></span></p></div>
+ <div class="frame"><a class="shot" href="../../journey/kerrco/2-notfound.jpg" target="_blank"><img src="../../journey/kerrco/2-notfound.jpg" alt="Google Maps search for KerrCo Owen Sound"></a>
+  <p class="cap bad"><span class="num">2</span><span><b>KerrCo isn't one of them.</b> Even searching your name, Google shows a different "Kerr" business. You don't have a Google listing yet.</span></p></div>
+ <div class="frame"><a class="shot" href="../../journey/kerrco/3-facebook.jpg" target="_blank"><img src="../../journey/kerrco/3-facebook.jpg" alt="KerrCo Facebook page"></a>
+  <p class="cap good"><span class="num">3</span><span>Your Facebook page shows great work and 200 followers, but <b>only people who already know your name can find it.</b></span></p></div>
+ <div class="frame goodf"><a class="shot" href="../" target="_blank"><img src="../../journey/kerrco/5-yoursite.jpg" alt="KerrCo sample website on a phone"></a>
+  <p class="cap good"><span class="num">4</span><span><b>With your site and a Google listing:</b> new customers searching for a handyman can find you, see your work and call you in one tap.</span></p></div>
+</div>
+</section>
+
+<div class="box"><h2>What you get</h2>
+<div class="grid2">
+ <div class="plan"><div class="amt">$99<small>/month</small></div><p class="muted">Cancel anytime. No contract.</p><a class="btn" href="https://buy.stripe.com/bJe28r912fdvc0p3XbfMA00" target="_blank" rel="noopener">Go live monthly</a></div>
+ <div class="plan best"><div class="amt">$990<small>/year</small></div><p class="muted">Two months free ($82.50/month)</p><a class="btn" href="https://buy.stripe.com/14A4gz6SU9Tb9ShdxLfMA01" target="_blank" rel="noopener">Go live yearly</a></div>
+</div>
+<ul style="margin:18px 0 0;padding-left:20px">
+ <li>Your website, already built, live on your own web address</li>
+ <li>Free help setting up your Google Business listing, so homeowners can find you on Google Maps</li>
+ <li>Hosting, security and updates, so you never touch the tech side</li>
+ <li>Help linking it to your Google and Bing listings</li>
+ <li>Changes whenever you want: just message us</li>
+</ul>
+<p class="muted" style="margin-top:14px">$0 build fee. Prices in Canadian dollars. If you cancel, the site comes down, but your web address and your Google listing stay yours.</p></div>
+
+<h2 style="margin:44px 0 0;font-size:20px;color:#6b7a72">More details</h2>
+<div class="stat" style="margin-top:14px">70% of people see a business with no website they can find as less legitimate, and 44% say they'd likely choose a competitor instead.
+<small>Hostinger survey of 1,014 US adults, October 2026. <a href="https://www.hostinger.com/blog/how-americans-find-businesses-online/" target="_blank" rel="noopener">Read the study</a></small></div>
+
+<div class="box"><h2>Pick your web address</h2><p class="muted" style="margin-top:-4px">All available as of December 23, 2026. The address is yours to keep: if you ever leave, we'll transfer it to you.</p>
+<div class="dom">kerrco.ca</div><div class="dom">kerrcoowensound.ca</div><div class="dom">kerrcohandyman.ca</div>
+<p class="muted">Want a change, a different address, or to add your own photos? <a href="mailto:hello@easyservicesites.com?subject=KerrCo%20website">Email hello@easyservicesites.com</a> or reply to my Facebook message.</p></div>
+
+<div class="box"><h2>Questions</h2>
+<details><summary>Is the build really free?</summary><p>Yes. The site is already built. You only pay the monthly or yearly price if you decide to make it live.</p></details>
+<details><summary>What if I don't like it?</summary><p>Just say "no thanks" and we'll take it down. No cost, no hard feelings.</p></details>
+<details><summary>I don&#x27;t have a Google listing. Can you help?</summary><p>Yes. Setting one up is free, and we'll walk you through it. Your new website would be linked right on it.</p></details><details><summary>Can you add more before-and-afters later?</summary><p>Anytime. Text us photos of a finished job and we'll add them to your site.</p></details>
+<details><summary>Who owns the web address?</summary><p>You do. If you ever cancel, we transfer it to you, and you keep it.</p></details>
+<details><summary>Can I cancel?</summary><p>Anytime. There's no contract. The site comes down, and your Google and Bing listings stay exactly as they are.</p></details>
+<details><summary>How fast can it go live?</summary><p>Usually within a day or two of you picking a web address.</p></details>
+<details><summary>Free how-to: get on Google and Bing</summary><ol>
+ <li><b>Google:</b> search your business on Google Maps. If it shows "Claim this business," click it and follow the steps. If you already manage it, open <b>Edit profile</b>, then <b>Contact</b>, to update your website. More at <a href="https://business.google.com" target="_blank" rel="noopener">business.google.com</a>.</li>
+ <li><b>Bing:</b> go to <a href="https://www.bing.com/forbusiness" target="_blank" rel="noopener">bing.com/forbusiness</a>, sign in with your Google account and choose <b>Import from Google Business Profile</b>. ChatGPT and Microsoft Copilot lean on Bing.</li>
+</ol></details>
+</div>
+
+<p class="muted" style="text-align:center;margin-top:30px">Easy Service Sites &middot; <a href="https://easyservicesites.com">easyservicesites.com</a></p>
+</main>
+</body>
+</html>
