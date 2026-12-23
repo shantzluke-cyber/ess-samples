@@ -21,13 +21,19 @@ main{max-width:1080px;margin:0 auto;padding:0 5vw 60px}
 .btn{display:inline-block;background:var(--green);color:#fff;padding:14px 24px;border-radius:10px;text-decoration:none;font-weight:700;font-size:16px;text-align:center}
 .btn.ghost{background:#fff;color:var(--green);border:2px solid var(--green)}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
-.journey{margin-top:34px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+.hero .phone{display:block;max-width:240px;margin:0 auto;border:8px solid #1d2b24;border-radius:28px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.18)}
+.hero .phone img{display:block;width:100%}
+.kicker{font-size:15px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+.btn.big{font-size:18px;padding:16px 28px}
+.journey{margin-top:40px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .phone{max-width:220px}}
 .journey h2{font-size:24px}
 .searched{font-size:14px;color:#6b7a72;margin:-4px 0 16px}
-.frames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.frame{background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column}
-.shot{display:block;height:250px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#fafafa}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:10px}
+.frame{background:#fff;border-radius:14px;padding:10px;border:1px solid var(--line);display:flex;flex-direction:column;flex:0 0 290px;scroll-snap-align:start}
+.shot{display:block;height:500px;border-radius:9px;overflow:hidden;border:1px solid var(--line);background:#fafafa}
+.shot img{width:100%;height:100%;object-fit:contain;object-position:top center;display:block;background:#f3f3f3}
 .frame.goodf{border:2px solid var(--good)}
 .num{display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;font-size:13px;font-weight:700;background:var(--ink);color:#fff;margin-right:6px;flex:none}
 .cap{display:flex;align-items:flex-start;font-size:14.5px;margin:10px 2px 2px}
@@ -48,9 +54,8 @@ summary{cursor:pointer;font-weight:600;font-size:16px}
 details p,details ol{margin:8px 0 0;color:#46564e}
 details li{margin-bottom:6px}
 @media(max-width:900px){
- .frames{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:8px;margin:0 -5vw;padding-left:5vw;padding-right:5vw}
- .frame{flex:0 0 78%;scroll-snap-align:center}
- .shot{height:300px}
+ .frames{margin:0 -5vw;padding-left:5vw;padding-right:5vw}
+ .frame{flex:0 0 80%;scroll-snap-align:center}
  .grid2{grid-template-columns:1fr}
 }
 </style>
@@ -58,31 +63,34 @@ details li{margin-bottom:6px}
 <body>
 <div class="top"><span class="dot"></span>Easy Service Sites</div>
 <main>
-<h1 class="hi">Hi Janeine, here's what your customers see when they look for a groomer</h1>
-<div class="pills"><span class="pill">&#10003; Already built for Roman &amp; Co.</span><span class="pill">&#10003; $0 build fee</span><span class="pill">&#10003; $99/month, cancel anytime</span></div>
-<p class="lead">You've already done the hard part: an award-winning salon with great reviews. This is the path a new customer takes to find you today, and where a website fits in.</p>
-<div class="row"><a class="btn" href="../" target="_blank" rel="noopener">Open my sample site</a><a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07-BcxsUnWzxXQmMcdvmTU-fGP2FWLJDj1BZrCxLLNlr27MoTlc5t7lwv6nKc-3pPoggS1O6xO" target="_blank" rel="noopener">Book a quick call</a></div>
+<div class="hero">
+ <div>
+  <p class="kicker">Hi Janeine</p>
+  <h1 class="hi">We built Roman &amp; Co. a website. Here it is.</h1>
+  <p class="lead" style="margin-top:0">It's a free sample made with your logo and photos, ready to look at now. Nothing is live and nothing is charged unless you say go.</p>
+  <div class="pills"><span class="pill">&#10003; Already built</span><span class="pill">&#10003; $0 build fee</span><span class="pill">&#10003; $99/month, cancel anytime</span></div>
+  <div class="row"><a class="btn big" href="../" target="_blank" rel="noopener">See your website &rarr;</a><a class="btn ghost" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ07-BcxsUnWzxXQmMcdvmTU-fGP2FWLJDj1BZrCxLLNlr27MoTlc5t7lwv6nKc-3pPoggS1O6xO" target="_blank" rel="noopener">Book a quick call</a></div>
+ </div>
+ <a class="phone" href="../" target="_blank" rel="noopener"><img src="../../journey/roman/5-yoursite.jpg" alt="Roman and Co sample website on a phone"></a>
+</div>
 
 <section class="journey">
-<h2>Roman &amp; Co.'s customer journey</h2>
-<p class="searched">Searched on Google from Peterborough, ON, December 23, 2026. Tap any picture to see it full size.</p>
+<h2>Roman &amp; Co.'s customer journey: what a new customer sees today</h2>
+<p class="searched">Searched on Google and Google Maps from Peterborough, ON, December 23, 2026. Tap any picture to see it full size.</p>
+<p class="hint" style="margin-top:-8px">Swipe or scroll sideways &rarr;</p>
 <div class="frames">
  <div class="frame"><a class="shot" href="../../journey/roman/1-search.jpg" target="_blank"><img src="../../journey/roman/1-search.jpg" alt="Google results for dog groomer Peterborough"></a>
-  <p class="cap"><span class="num">1</span><span>A new customer searches <i>"dog groomer Peterborough."</i> <b>Google shows its top 3, and Roman &amp; Co. isn't in the list.</b> Two of the three have a Website button.</span></p></div>
+  <p class="cap"><span class="num">1</span><span>A new customer searches <i>"dog groomer Peterborough."</i> <b>Google Maps shows them 25 groomers,</b> so they have lots of choices.</span></p></div>
  <div class="frame"><a class="shot" href="../../journey/roman/2-listing.jpg" target="_blank"><img src="../../journey/roman/2-listing.jpg" alt="Roman and Co Google listing, 4.9 stars"></a>
-  <p class="cap good"><span class="num">2</span><span>If they find your pin, <b>you look great: 4.9 stars from 56 reviews.</b></span></p></div>
+  <p class="cap good"><span class="num">2</span><span>They find you, and <b>you look great: 4.9 stars from 56 reviews.</b></span></p></div>
  <div class="frame"><a class="shot" href="../../journey/roman/3-facebook.jpg" target="_blank"><img src="../../journey/roman/3-facebook.jpg" alt="Roman and Co Facebook page"></a>
-  <p class="cap bad"><span class="num">3</span><span>They tap "Website" and <b>land on your Facebook page.</b> Your number is there, but no page of services or prices to check before they call.</span></p></div>
- <div class="frame"><a class="shot" href="../../journey/roman/4-competitor.jpg" target="_blank"><img src="../../journey/roman/4-competitor.jpg" alt="Top listed groomer's own website"></a>
-  <p class="cap"><span class="num">4</span><span>The top result's Website button goes to <b>their own site, with services and how to book.</b></span></p></div>
+  <p class="cap bad"><span class="num">3</span><span>They tap "Website" and <b>land on your Facebook page:</b> no page for your services, prices or how to book.</span></p></div>
+ <div class="frame"><a class="shot" href="../../journey/roman/4-competitor.jpg" target="_blank"><img src="../../journey/roman/4-competitor.jpg" alt="A Peterborough groomer's own website on a phone"></a>
+  <p class="cap"><span class="num">4</span><span><b>Only 10 of those 25 groomers have their own website.</b> Here's one on a phone.</span></p></div>
  <div class="frame goodf"><a class="shot" href="../" target="_blank"><img src="../../journey/roman/5-yoursite.jpg" alt="Roman and Co sample website on a phone"></a>
-  <p class="cap good"><span class="num">5</span><span><b>With your own site,</b> that same button shows your services, hours and how to book, under your name and logo.</span></p></div>
+  <p class="cap good"><span class="num">5</span><span><b>With your site, you'd be one of the 10:</b> your services, hours and booking, under your own name and logo.</span></p></div>
 </div>
-<p class="hint">On your phone, swipe the pictures sideways.</p>
 </section>
-
-<div class="stat">70% of people see a business with no website they can find as less legitimate, and 44% say they'd likely choose a competitor instead.
-<small>Hostinger survey of 1,014 US adults, October 2026. <a href="https://www.hostinger.com/blog/how-americans-find-businesses-online/" target="_blank" rel="noopener">Read the study</a></small></div>
 
 <div class="box"><h2>What you get</h2>
 <div class="grid2">
@@ -96,6 +104,11 @@ details li{margin-bottom:6px}
  <li>Changes whenever you want: just message us</li>
 </ul>
 <p class="muted" style="margin-top:14px">$0 build fee. Prices in Canadian dollars. If you cancel, the site comes down, but your web address and your Google listing stay yours.</p></div>
+
+<h2 style="margin:44px 0 0;font-size:20px;color:#6b7a72">More details</h2>
+<div class="stat" style="margin-top:14px">70% of people see a business with no website they can find as less legitimate, and 44% say they'd likely choose a competitor instead.
+<small>Hostinger survey of 1,014 US adults, October 2026. <a href="https://www.hostinger.com/blog/how-americans-find-businesses-online/" target="_blank" rel="noopener">Read the study</a></small></div>
+
 
 <div class="box"><h2>Pick your web address</h2><p class="muted" style="margin-top:-4px">All available as of December 22, 2026. The address is yours to keep: if you ever leave, we'll transfer it to you.</p>
 <div class="dom">romancopetspa.ca</div><div class="dom">romancopetspa.com</div><div class="dom">romanandco.ca</div>
